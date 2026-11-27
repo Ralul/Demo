@@ -3,11 +3,12 @@ package com.example.demo.service;
 import com.example.demo.model.Item;
 import com.example.demo.persistence.ItemPersistence;
 import com.example.demo.repository.ItemRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.UUID;
 
-
+@Service
 public class ItemService {
     private final ItemPersistence persistence;
 

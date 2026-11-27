@@ -5,6 +5,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.util.UUID;
+import java.util.Set;
 
 
 public class Item {
@@ -13,6 +14,10 @@ public class Item {
     private String title;
     private String description;
     private boolean isDone;
+    private UUID userId;
+    private Set<UUID> tagIds;
+    private boolean userIdProvided;
+    private boolean tagIdsProvided;
 
     public Item() {
     }
@@ -54,5 +59,31 @@ public class Item {
 
     public void setDone(boolean done) {
         isDone = done;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public void setUserId(UUID userId) {
+        this.userId = userId;
+        this.userIdProvided = true;
+    }
+
+    public Set<UUID> getTagIds() {
+        return tagIds;
+    }
+
+    public void setTagIds(Set<UUID> tagIds) {
+        this.tagIds = tagIds;
+        this.tagIdsProvided = true;
+    }
+
+    public boolean hasUserId() {
+        return userIdProvided;
+    }
+
+    public boolean hasTagIds() {
+        return tagIdsProvided;
     }
 }
