@@ -1,12 +1,15 @@
 package com.example.demo.dto;
 
 import java.util.UUID;
+import java.util.Set;
 
 public class ItemDto {
     private UUID id;
     private String title;
     private String description;
     private boolean isDone;
+    private UUID userId;
+    private Set<UUID> tagIds;
 
     public UUID getId() {
         return id;
@@ -38,5 +41,21 @@ public class ItemDto {
 
     public void setDone(boolean done) {
         isDone = done;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public void setUserId(UUID userId) {
+        this.userId = userId;
+    }
+
+    public Set<UUID> getTagIds() {
+        return tagIds;
+    }
+
+    public void setTagIds(Set<UUID> tagIds) {
+        this.tagIds = tagIds;
     }
 }

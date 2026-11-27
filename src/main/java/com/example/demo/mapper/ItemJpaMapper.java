@@ -4,6 +4,8 @@ import com.example.demo.jpa.ItemJpa;
 import com.example.demo.model.Item;
 import org.springframework.stereotype.Component;
 
+import java.util.stream.Collectors;
+
 @Component
 public class ItemJpaMapper {
     public ItemJpa toPersistence(Item item) {
@@ -11,6 +13,9 @@ public class ItemJpaMapper {
     }
 
     public Item fromPersistence(ItemJpa storedItem) {
-        return new Item(storedItem.getId(), storedItem.getTitle(), storedItem.getDescription(), storedItem.isDone());
+        var item = new Item(storedItem.getId(), storedItem.getTitle(), storedItem.getDescription(), storedItem.isDone());
+        item.setUserId(storedItem.getUser() == null ? null : storedItem.getUser().getId());
+        item.setTagIds(storedItem.getTags().stream().map(tag -> tag.getId()).collect(Collectors.toSet()));
+        return item;
     }
 }

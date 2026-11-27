@@ -21,9 +21,4 @@ public class ApplicationConfiguration {
                 .password("demo")
                 .build();
     }
-
-    @Bean
-    public ItemService toDoService(ItemPersistence itemPersistence) {
-        return new ItemService(itemPersistence);
-    }
 }

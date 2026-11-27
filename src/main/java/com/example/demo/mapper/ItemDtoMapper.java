@@ -15,6 +15,8 @@ public class ItemDtoMapper {
         dto.setTitle(item.getTitle());
         dto.setDescription(item.getDescription());
         dto.setDone(item.isDone());
+        dto.setUserId(item.getUserId());
+        dto.setTagIds(item.getTagIds());
         return dto;
     }
 
@@ -24,6 +26,8 @@ public class ItemDtoMapper {
         item.setTitle(dto.getTitle());
         item.setDescription(dto.getDescription());
         item.setDone(dto.isDone());
+        item.setUserId(dto.getUserId());
+        item.setTagIds(dto.getTagIds());
         return item;
     }
 
@@ -33,6 +37,12 @@ public class ItemDtoMapper {
         item.setTitle(dto.getTitle());
         item.setDescription(dto.getDescription());
         item.setDone(dto.isDone());
+        if (dto.hasUserId()) {
+            item.setUserId(dto.getUserId());
+        }
+        if (dto.hasTagIds()) {
+            item.setTagIds(dto.getTagIds());
+        }
         return item;
     }
 
