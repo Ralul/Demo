@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,10 +40,8 @@ public class TagPersistence {
     }
 
     public Tag update(Tag tag) {
-        var stored = repository.findById(tag.id())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tag not found: " + tag.id()));
-        stored.setTitle(tag.title());
-        return mapper.fromPersistence(repository.save(stored));
+        var entity = mapper.toPersistence(tag);
+        return mapper.fromPersistence(repository.save(entity));
     }
 
     public void delete(UUID id) {

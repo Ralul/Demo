@@ -1,0 +1,34 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-audit-attributes
+      author: demo
+      changes:
+        - addColumn:
+            tableName: item
+            columns:
+              - column:
+                  name: created_at
+                  type: datetime2
+              - column:
+                  name: updated_at
+                  type: datetime2
+
+        - addColumn:
+            tableName: app_user
+            columns:
+              - column:
+                  name: created_at
+                  type: datetime2
+              - column:
+                  name: updated_at
+                  type: datetime2
+
+        - addColumn:
+            tableName: tag
+            columns:
+              - column:
+                  name: created_at
+                  type: datetime2
+              - column:
+                  name: updated_at
+                  type: datetime2

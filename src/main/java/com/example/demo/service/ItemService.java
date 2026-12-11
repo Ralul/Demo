@@ -1,10 +1,11 @@
 package com.example.demo.service;
 
+import com.example.demo.model.Audit;
 import com.example.demo.model.Item;
 import com.example.demo.persistence.ItemPersistence;
-import com.example.demo.repository.ItemRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -25,14 +26,26 @@ public class ItemService {
     }
 
     public Item Create(Item item) {
+        item.setAudit(new Audit());
         return persistence.Create(item);
     }
 
     public Item Update(Item item) {
-        return persistence.Update(item);
+        var existing = persistence.getById(item.getId());
+        appliesChanges(existing, item);
+        return persistence.Update(existing);
     }
 
     public void Delete(UUID id) {
         persistence.Delete(id);
+    }
+
+    private void appliesChanges(Item existing, Item updated) {
+        existing.setTitle(updated.getTitle());
+        existing.setDescription(updated.getDescription());
+        existing.setDone(updated.isDone());
+        existing.setTagIds(updated.getTagIds());
+        existing.setUserId(updated.getUserId());
+        existing.getAudit().setUpdatedAt(LocalDateTime.now());
     }
 }

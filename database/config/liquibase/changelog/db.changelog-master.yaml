@@ -1,7 +1,7 @@
 databaseChangeLog:
   - include:
-      file: changes/001-create-item-table.yaml
+      file: changes/001-create-item-user-tag.yaml
       relativeToChangelogFile: true
   - include:
-      file: changes/002-create-users-tags.yaml
+      file: changes/002-add-audit-attributes.yaml
       relativeToChangelogFile: true

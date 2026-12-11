@@ -42,6 +42,7 @@ public class UserPersistence {
         var stored = repository.findById(user.id())
                 .orElseThrow();
         stored.setName(user.name());
+        stored.setAudit(mapper.toPersistence(user).getAudit());
         return mapper.fromPersistence(repository.save(stored));
     }
 

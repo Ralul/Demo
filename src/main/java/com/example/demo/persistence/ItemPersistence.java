@@ -1,20 +1,20 @@
 package com.example.demo.persistence;
 
+import com.example.demo.jpa.TagJpa;
 import com.example.demo.mapper.ItemJpaMapper;
 import com.example.demo.jpa.ItemJpa;
 import com.example.demo.model.Item;
 import com.example.demo.repository.ItemRepository;
 import com.example.demo.repository.TagRepository;
 import com.example.demo.repository.UserRepository;
+import org.springframework.orm.jpa.EntityManagerFactoryInfo;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.UUID;
+import java.time.LocalDateTime;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -52,14 +52,9 @@ public class ItemPersistence {
     }
 
     public Item Update(Item item) {
-        var existingLocation = repository.findById(item.getId()).orElseThrow();
-
-        existingLocation.setTitle(item.getTitle());
-        existingLocation.setDescription(item.getDescription());
-        existingLocation.setDone(item.isDone());
-        updateAssociations(existingLocation, item);
-
-        return mapper.fromPersistence(repository.save(existingLocation));
+        var entity = mapper.toPersistence(item);
+        updateAssociations(entity, item);
+        return mapper.fromPersistence(repository.save(entity));
     }
 
     public void Delete(UUID id) {

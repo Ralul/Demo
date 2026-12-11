@@ -1,17 +1,9 @@
 package com.example.demo.jpa;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
+import com.example.demo.model.Audit;
+import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Entity
 @Table(name = "item")
@@ -32,14 +24,18 @@ public class ItemJpa {
             inverseJoinColumns = @JoinColumn(name = "tag_id"))
     private Set<TagJpa> tags = new HashSet<>();
 
+    @Embedded
+    private AuditJpa audit;
+
     public ItemJpa() {
     }
 
-    public ItemJpa(UUID id, String name, String description, boolean idDone) {
+    public ItemJpa(UUID id, String name, String description, boolean idDone, Audit audit) {
         this.id = Objects.requireNonNullElseGet(id, UUID::randomUUID);
         this.title = name;
         this.description = description;
         this.isDone = idDone;
+        this.audit = new AuditJpa(audit);
     }
 
     public UUID getId() {
@@ -88,5 +84,13 @@ public class ItemJpa {
 
     public void setTags(Set<TagJpa> tags) {
         this.tags = tags;
+    }
+
+    public AuditJpa getAudit() {
+        return audit;
+    }
+
+    public void setAudit(AuditJpa audit) {
+        this.audit = audit;
     }
 }

@@ -1,8 +1,6 @@
 package com.example.demo.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.annotation.Nullable;
 
 import java.util.UUID;
 import java.util.Set;
@@ -14,19 +12,22 @@ public class Item {
     private String title;
     private String description;
     private boolean isDone;
+    @Nullable
     private UUID userId;
     private Set<UUID> tagIds;
     private boolean userIdProvided;
     private boolean tagIdsProvided;
+    private Audit audit;
 
     public Item() {
     }
 
-    public Item(UUID id, String name, String description, boolean idDone) {
+    public Item(UUID id, String name, String description, boolean idDone, Audit audit) {
         this.id = id;
         this.title = name;
         this.description = description;
         this.isDone = idDone;
+        this.audit = audit;
     }
 
     public UUID getId() {
@@ -85,5 +86,13 @@ public class Item {
 
     public boolean hasTagIds() {
         return tagIdsProvided;
+    }
+
+    public Audit getAudit() {
+        return audit;
+    }
+
+    public void setAudit(Audit audit) {
+        this.audit = audit;
     }
 }

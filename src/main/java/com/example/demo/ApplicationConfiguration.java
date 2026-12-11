@@ -16,7 +16,7 @@ public class ApplicationConfiguration {
     @Bean
     public DataSource getDataSource() {
         return DataSourceBuilder.create()
-                .url("jdbc:postgresql://localhost:5432/demo")
+                .url("jdbc:postgresql://localhost:5433/demo")
                 .username("demo")
                 .password("demo")
                 .build();

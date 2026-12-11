@@ -10,10 +10,13 @@ import java.util.UUID;
 @Component
 public class TagDtoMapper {
     public TagDto toDto(Tag tag) {
-        return new TagDto(tag.id(), tag.title());
+        return new TagDto(tag.getId(), tag.getTitle(), tag.getAudit());
     }
 
     public Tag fromRequestDto(TagRequestDto request, UUID id) {
-        return new Tag(id, request.title());
+        Tag tag = new Tag();
+        tag.setId(id);
+        tag.setTitle(request.title());
+        return tag;
     }
 }

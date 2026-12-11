@@ -10,7 +10,7 @@ import java.util.UUID;
 @Component
 public class UserDtoMapper {
     public UserDto toDto(User user) {
-        return new UserDto(user.id(), user.name());
+        return new UserDto(user.id(), user.name(), user.audit());
     }
 
     public User fromRequestDto(UserRequestDto request, UUID id) {
