@@ -21,6 +21,10 @@ public class ItemService {
         return persistence.getAll();
     }
 
+    public ArrayList<Item> getAllWithTagSearchTerm(String tagSearchTerm) {
+        var result = persistence.getAllWithTagSearchTerm(tagSearchTerm);
+        return result;
+    }
     public Item getById(UUID id) {
         return persistence.getById(id);
     }

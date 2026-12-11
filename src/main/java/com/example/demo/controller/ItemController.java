@@ -4,6 +4,7 @@ import com.example.demo.dto.ItemDto;
 import com.example.demo.dto.ItemRequestDto;
 import com.example.demo.mapper.ItemDtoMapper;
 import com.example.demo.service.ItemService;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,8 +22,12 @@ public class ItemController {
     }
 
     @GetMapping()
-    public List<ItemDto> GetItems() {
-        return this.itemService.getAll().stream().map(this.mapper::toDto).toList();
+    public List<ItemDto> GetItems(@RequestParam(required = false) String tagSearchTerm) {
+        if (tagSearchTerm == null) {
+            return this.itemService.getAll().stream().map(this.mapper::toDto).toList();
+        }
+        var result = this.itemService.getAllWithTagSearchTerm(tagSearchTerm);
+        return result.stream().map(this.mapper::toDto).toList();
     }
 
     @GetMapping("/{id}")

@@ -38,6 +38,11 @@ public class ItemPersistence {
         return (ArrayList<Item>) storedItems.stream().map(mapper::fromPersistence).collect(Collectors.toList());
     }
 
+    public ArrayList<Item> getAllWithTagSearchTerm(String tagSearchTerm) {
+        var storedItems = repository.findAllByTagSearchTerm(tagSearchTerm);
+        return (ArrayList<Item>) storedItems.stream().map(mapper::fromPersistence).collect(Collectors.toList());
+    }
+
     public Item getById(UUID id) {
         var storedItem = repository.findById(id);
         ItemJpa item = storedItem.orElseThrow();
